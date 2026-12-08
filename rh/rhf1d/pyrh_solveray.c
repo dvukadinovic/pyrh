@@ -158,15 +158,37 @@ void _solveray(double muz, mySpectrum *spec, double *lam, int Nwave, double *pyr
     return;
   }
 
+  // for (idl=0; idl<Nlw+1; idl++){
+  //   // printf("%f\n", spectrum.lambda[idl]);
+  //   // skip referent wavelength
+  //   if (spectrum.lambda[idl]==atmos.lambda_ref) continue;
+  //   pyrh_spectrum[index] = spectrum.I[idl][0];
+  //   if (atmos.Stokes){
+  //     pyrh_spectrum[index+1] = spectrum.Stokes_Q[idl][0];
+  //     pyrh_spectrum[index+2] = spectrum.Stokes_U[idl][0];
+  //     pyrh_spectrum[index+3] = spectrum.Stokes_V[idl][0];
+  //     spec->stokes = 1;
+  //   }
+  //   if (input.get_atomic_rfs){
+  //     for (int ids=0; ids<4; ids++){
+  //       for (int idp=0; idp<input.n_atomic_pars; idp++){
+  //         pyrh_rfs[index_rfs] = atmos.atomic_rfs[idl][ids][idp];
+  //         index_rfs += 1;
+  //       }
+  //     }
+  //   }
+
+  //   index += 4;
+  // }
   for (idl=0; idl<Nlw+1; idl++){
-    // printf("%f\n", spectrum.lambda[idl]);
     // skip referent wavelength
     if (spectrum.lambda[idl]==atmos.lambda_ref) continue;
+
     pyrh_spectrum[index] = spectrum.I[idl][0];
     if (atmos.Stokes){
-      pyrh_spectrum[index+1] = spectrum.Stokes_Q[idl][0];
-      pyrh_spectrum[index+2] = spectrum.Stokes_U[idl][0];
-      pyrh_spectrum[index+3] = spectrum.Stokes_V[idl][0];
+      pyrh_spectrum[index+Nwave] = spectrum.Stokes_Q[idl][0];
+      pyrh_spectrum[index+2*Nwave] = spectrum.Stokes_U[idl][0];
+      pyrh_spectrum[index+3*Nwave] = spectrum.Stokes_V[idl][0];
       spec->stokes = 1;
     }
     if (input.get_atomic_rfs){
@@ -178,8 +200,9 @@ void _solveray(double muz, mySpectrum *spec, double *lam, int Nwave, double *pyr
       }
     }
 
-    index += 4;
+    index += 1;
   }
+
   spec->nlw = Nlw;
 
   Atom *atom;
